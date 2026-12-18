@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useNow } from "@cosmos-explorer/ui/hooks/use-now";
 
 interface TimeLeft {
   days: number;
@@ -10,8 +10,8 @@ interface TimeLeft {
   total: number;
 }
 
-function calcTimeLeft(endTime: string): TimeLeft {
-  const diff = Math.max(0, new Date(endTime).getTime() - Date.now());
+function calcTimeLeft(endTime: string, now: number): TimeLeft {
+  const diff = Math.max(0, new Date(endTime).getTime() - now);
   return {
     total: diff,
     days: Math.floor(diff / 86400000),
@@ -36,13 +36,9 @@ export function VotingCountdown({
   label?: string;
   endedLabel?: string;
 }) {
-  const [time, setTime] = useState<TimeLeft | null>(null);
-
-  useEffect(() => {
-    setTime(calcTimeLeft(endTime));
-    const id = setInterval(() => { setTime(calcTimeLeft(endTime)); }, 1000);
-    return () => { clearInterval(id); };
-  }, [endTime]);
+  // Placeholder until hydration finishes, then ticks every second.
+  const now = useNow();
+  const time = now == null ? null : calcTimeLeft(endTime, now);
 
   if (time == null) {
     return (

@@ -4,8 +4,9 @@ import JsonView from "@uiw/react-json-view";
 import { darkTheme } from "@uiw/react-json-view/dark";
 import { lightTheme } from "@uiw/react-json-view/light";
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CopyButton } from "@cosmos-explorer/ui/copy-button";
+import { useIsClient } from "@cosmos-explorer/ui/hooks/use-is-client";
 import {
   Tabs,
   TabsContent,
@@ -24,11 +25,8 @@ export function TransactionDataJsonTabs({
   payload: TransactionDataTabsPayload;
 }) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // The theme is only known in the browser; dark until hydration finishes.
+  const mounted = useIsClient();
 
   const displayPayload = useMemo(
     () => ({
