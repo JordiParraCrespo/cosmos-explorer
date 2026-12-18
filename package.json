@@ -22,14 +22,18 @@
   },
   "devDependencies": {
     "eslint": "^9.39.5",
-    "turbo": "^2.11.10"
+    "turbo": "^2.11.17"
   },
   "dependencies": {
-    "@tabler/icons-react": "^3.49.0"
+    "@tabler/icons-react": "^3.59.0"
   },
   "pnpm": {
     "overrides": {
-      "@typescript-eslint/typescript-estree>minimatch": "^11.0.1"
+      "@typescript-eslint/typescript-estree>minimatch": "^11.0.8",
+      "minimatch@>=7.4.0 <11.0.8": "^11.0.8",
+      "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1",
+      "semver@>=7.0.0 <7.8.6": "^7.8.6",
+      "ws@>=8.0.0 <8.23.0": "^8.23.0"
     }
   }
 }
