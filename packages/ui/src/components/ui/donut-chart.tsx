@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { PieChart, Pie, Cell } from "recharts";
+import { PieChart, Pie, type PieLabelRenderProps } from "recharts";
 import { cn } from "../../lib/utils";
 
 export interface DonutChartSegment {
@@ -26,14 +26,8 @@ function renderLabel({
   innerRadius,
   outerRadius,
   percent,
-}: {
-  cx: number;
-  cy: number;
-  midAngle: number;
-  innerRadius: number;
-  outerRadius: number;
-  percent: number;
-}) {
+}: PieLabelRenderProps) {
+  if (midAngle === undefined || percent === undefined) return null;
   if (percent < 0.03) return null;
   const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
   const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -85,7 +79,8 @@ export function DonutChart({
       {mounted && (
         <PieChart width={size} height={size}>
           <Pie
-            data={data}
+            // Recharts 3 reads each sector's colour from its data entry's `fill`.
+            data={data.map((segment) => ({ ...segment, fill: segment.color }))}
             dataKey="value"
             cx="50%"
             cy="50%"
@@ -96,11 +91,7 @@ export function DonutChart({
             strokeWidth={0}
             label={hasData ? renderLabel : undefined}
             labelLine={false}
-          >
-            {data.map((segment) => (
-              <Cell key={segment.label} fill={segment.color} />
-            ))}
-          </Pie>
+          />
         </PieChart>
       )}
       {children && (
