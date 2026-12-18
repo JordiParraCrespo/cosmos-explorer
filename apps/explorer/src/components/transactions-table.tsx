@@ -9,31 +9,23 @@ import { DataTableSkeleton, type SkeletonColumn } from "@cosmos-explorer/ui/data
 
 import { TransactionsTableBody } from "@/components/transactions-table-body";
 import { getServices } from "@/lib/services";
+import type { TransactionSummary } from "@cosmos-explorer/core";
 
-export async function TransactionsTable() {
+// Only the data load is guarded: JSX built inside `try` would look as if
+// render errors were caught, which they are not (react-hooks/error-boundaries).
+async function loadLatestTransactionSummarys(): Promise<TransactionSummary[] | null> {
   try {
     const { transactionService } = getServices();
-    const transactions = await transactionService.getLatestTransactions(7);
-
-    return (
-      <Card>
-        <CardHeader className="flex-row items-center justify-between">
-          <CardTitle>Latest Transactions</CardTitle>
-          <Link
-            href="/transactions"
-            className="text-sm text-primary-soft hover:text-primary transition-colors"
-          >
-            See More
-          </Link>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <TransactionsTableBody transactions={transactions} />
-          </div>
-        </CardContent>
-      </Card>
-    );
+    return await transactionService.getLatestTransactions(7);
   } catch {
+    return null;
+  }
+}
+
+export async function TransactionsTable() {
+  const transactions = await loadLatestTransactionSummarys();
+
+  if (transactions === null) {
     return (
       <Card>
         <CardHeader className="flex-row items-center justify-between">
@@ -53,6 +45,25 @@ export async function TransactionsTable() {
       </Card>
     );
   }
+
+  return (
+    <Card>
+      <CardHeader className="flex-row items-center justify-between">
+        <CardTitle>Latest Transactions</CardTitle>
+        <Link
+          href="/transactions"
+          className="text-sm text-primary-soft hover:text-primary transition-colors"
+        >
+          See More
+        </Link>
+      </CardHeader>
+      <CardContent>
+        <div className="overflow-x-auto">
+          <TransactionsTableBody transactions={transactions} />
+        </div>
+      </CardContent>
+    </Card>
+  );
 }
 
 const txSkeletonColumns: SkeletonColumn[] = [

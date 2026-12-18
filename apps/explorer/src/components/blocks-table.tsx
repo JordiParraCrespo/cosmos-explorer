@@ -9,31 +9,23 @@ import { DataTableSkeleton, type SkeletonColumn } from "@cosmos-explorer/ui/data
 
 import { BlocksTableBody } from "@/components/blocks-table-body";
 import { getServices } from "@/lib/services";
+import type { Block } from "@cosmos-explorer/core";
 
-export async function BlocksTable() {
+// Only the data load is guarded: JSX built inside `try` would look as if
+// render errors were caught, which they are not (react-hooks/error-boundaries).
+async function loadLatestBlocks(): Promise<Block[] | null> {
   try {
     const { blockService } = getServices();
-    const blocks = await blockService.getLatestBlocks(7);
-
-    return (
-      <Card>
-        <CardHeader className="flex-row items-center justify-between">
-          <CardTitle>Latest Blocks</CardTitle>
-          <Link
-            href="/blocks"
-            className="text-sm text-primary-soft hover:text-primary transition-colors"
-          >
-            See More
-          </Link>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <BlocksTableBody blocks={blocks} />
-          </div>
-        </CardContent>
-      </Card>
-    );
+    return await blockService.getLatestBlocks(7);
   } catch {
+    return null;
+  }
+}
+
+export async function BlocksTable() {
+  const blocks = await loadLatestBlocks();
+
+  if (blocks === null) {
     return (
       <Card>
         <CardHeader className="flex-row items-center justify-between">
@@ -51,6 +43,25 @@ export async function BlocksTable() {
       </Card>
     );
   }
+
+  return (
+    <Card>
+      <CardHeader className="flex-row items-center justify-between">
+        <CardTitle>Latest Blocks</CardTitle>
+        <Link
+          href="/blocks"
+          className="text-sm text-primary-soft hover:text-primary transition-colors"
+        >
+          See More
+        </Link>
+      </CardHeader>
+      <CardContent>
+        <div className="overflow-x-auto">
+          <BlocksTableBody blocks={blocks} />
+        </div>
+      </CardContent>
+    </Card>
+  );
 }
 
 const blockSkeletonColumns: SkeletonColumn[] = [
