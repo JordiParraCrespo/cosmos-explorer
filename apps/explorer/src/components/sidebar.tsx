@@ -28,9 +28,13 @@ const nav = [
 
 export function Sidebar({ title: _title, chainEnv }: { title: string; chainEnv: string }) {
   const pathname = usePathname();
-  // The mobile menu remembers the path it was opened on, so navigating away
-  // closes it without an effect.
+  // The mobile menu remembers the path it was opened on. Navigating away
+  // clears it during render (React's "adjust state when a prop changes"
+  // pattern), so the menu stays closed even if the user comes back.
   const [openOn, setOpenOn] = useState<string | null>(null);
+  if (openOn !== null && openOn !== pathname) {
+    setOpenOn(null);
+  }
   const open = openOn === pathname;
   const setOpen = (value: boolean) => { setOpenOn(value ? pathname : null); };
 
