@@ -67,7 +67,7 @@
   },
   "devDependencies": {
     "@cosmos-explorer/eslint-config": "workspace:^",
-    "@tabler/icons-react": "^3.59.0",
+    "@tabler/icons-react": "^3.60.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

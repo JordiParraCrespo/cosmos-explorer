@@ -16,8 +16,8 @@ importers:
   .:
     dependencies:
       '@tabler/icons-react':
-        specifier: ^3.59.0
-        version: 3.59.0(react@19.3.1)
+        specifier: ^3.60.0
+        version: 3.60.0(react@19.3.1)
     devDependencies:
       eslint:
         specifier: ^9.39.5
@@ -49,8 +49,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/utils
       '@tabler/icons-react':
-        specifier: ^3.59.0
-        version: 3.59.0(react@19.3.1)
+        specifier: ^3.60.0
+        version: 3.60.0(react@19.3.1)
       '@uiw/react-json-view':
         specifier: 2.0.0-alpha.46
         version: 2.0.0-alpha.46(@babel/runtime@7.29.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -58,8 +58,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       ethers:
-        specifier: ^6.17.0
-        version: 6.17.0
+        specifier: ^6.18.0
+        version: 6.18.0
       framer-motion:
         specifier: ^12.43.0
         version: 12.43.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -116,8 +116,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@tabler/icons-react':
-        specifier: ^3.59.0
-        version: 3.59.0(react@19.3.1)
+        specifier: ^3.60.0
+        version: 3.60.0(react@19.3.1)
       framer-motion:
         specifier: ^12.43.0
         version: 12.43.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -315,8 +315,8 @@ importers:
         specifier: workspace:^
         version: link:../eslint-config
       '@tabler/icons-react':
-        specifier: ^3.59.0
-        version: 3.59.0(react@19.3.1)
+        specifier: ^3.60.0
+        version: 3.60.0(react@19.3.1)
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
@@ -1151,13 +1151,13 @@ packages:
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
-  '@tabler/icons-react@3.59.0':
-    resolution: {integrity: sha512-k/S/Zg63ev0F4OjJba7GmwYizExSORBFmE/iMf5ZJeQa8EycCoMOBWNBL8uxVDqBm2jOTY4qniOoRswVN+Cllw==}
+  '@tabler/icons-react@3.60.0':
+    resolution: {integrity: sha512-A9FnJKTUQV76akd5hs+v6VdyJYa7fm6lJqzHAuRovCnB2a0S4F9CaM5awhazHiP9JSGk+hGHBj4WZs0X7g5MEQ==}
     peerDependencies:
       react: '>= 16'
 
-  '@tabler/icons@3.59.0':
-    resolution: {integrity: sha512-NKtHK6GgS2Q6ZwG7PuWyW4omrB57EgxfU202OM6SH6HYff176egrf9k990Q9Ccz7FODPfEMMaA+iPqN6jNiM+w==}
+  '@tabler/icons@3.60.0':
+    resolution: {integrity: sha512-2oeGU2JMCYa8H4jBDmXYRywgKJokKq649wlYFK4M0u0yCYciPKNTujL8O+ENF/wIqviI3nECRvv9s5Yy7nrjhQ==}
 
   '@tailwindcss/node@4.3.5':
     resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
@@ -1613,8 +1613,8 @@ packages:
     resolution: {integrity: sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==}
     engines: {node: '>=0.10.0'}
 
-  ethers@6.17.0:
-    resolution: {integrity: sha512-BpyrpIPJ3ydEVow8zGaz1DuPS7YU8DcWxuBnY9a0UA/lvAPwrMr+EPXsfrul628SRaekPNeIM4UFh/91GWZang==}
+  ethers@6.18.0:
+    resolution: {integrity: sha512-8h6PNqxNls7A0cUxA3hjJrAYj01L/BKYueh4GHHS2nFB1NeNuMkf+9pBNoNsE84i/Tf5xqHy9SMn66A08zmlrQ==}
     engines: {node: '>=14.0.0'}
 
   eventemitter3@4.0.7:
@@ -2204,8 +2204,8 @@ packages:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
     engines: {node: '>=0.10.0'}
 
-  ws@8.23.3:
-    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2961,12 +2961,12 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tabler/icons-react@3.59.0(react@19.3.1)':
+  '@tabler/icons-react@3.60.0(react@19.3.1)':
     dependencies:
-      '@tabler/icons': 3.59.0
+      '@tabler/icons': 3.60.0
       react: 19.3.1
 
-  '@tabler/icons@3.59.0': {}
+  '@tabler/icons@3.60.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:
@@ -3415,7 +3415,7 @@ snapshots:
 
   esutils@2.0.3: {}
 
-  ethers@6.17.0:
+  ethers@6.18.0:
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/curves': 1.2.0
@@ -3423,7 +3423,7 @@ snapshots:
       '@types/node': 22.7.5
       aes-js: 4.0.0-beta.5
       tslib: 2.7.0
-      ws: 8.23.3
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -3959,7 +3959,7 @@ snapshots:
 
   word-wrap@1.2.5: {}
 
-  ws@8.23.3: {}
+  ws@8.23.1: {}
 
   yocto-queue@0.1.0: {}
 
