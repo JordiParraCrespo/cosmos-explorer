@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
+import { useIsClient } from "@cosmos-explorer/ui/hooks/use-is-client";
+import { useNow } from "@cosmos-explorer/ui/hooks/use-now";
 import { ComponentPreview } from "@/components/component-preview";
 
-function computeRelativeTime(timestamp: string): string {
+function computeRelativeTime(timestamp: string, now: number): string {
   const normalized =
     timestamp.endsWith("Z") || timestamp.includes("+")
       ? timestamp
@@ -11,7 +13,7 @@ function computeRelativeTime(timestamp: string): string {
   const date = new Date(normalized);
   if (Number.isNaN(date.getTime())) return timestamp;
 
-  const diff = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+  const diff = Math.max(0, Math.floor((now - date.getTime()) / 1000));
 
   if (diff < 60) return `${String(diff)}s ago`;
   if (diff < 3600) return `${String(Math.floor(diff / 60))}m ago`;
@@ -20,30 +22,18 @@ function computeRelativeTime(timestamp: string): string {
 }
 
 function RelativeTime({ timestamp }: { timestamp: string }) {
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    setText(computeRelativeTime(timestamp));
-    const interval = setInterval(() => {
-      setText(computeRelativeTime(timestamp));
-    }, 1000);
-    return () => {
-      clearInterval(interval);
-    };
-  }, [timestamp]);
-
-  return <span className="text-sm text-muted-foreground">{text}</span>;
+  const now = useNow();
+  return (
+    <span className="text-sm text-muted-foreground">
+      {now == null ? "" : computeRelativeTime(timestamp, now)}
+    </span>
+  );
 }
 
 function useTimestamps() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  return useMemo(() => {
-    if (!mounted) return null;
+  // Sample timestamps are fixed when the page first renders in the browser.
+  const isClient = useIsClient();
+  const [timestamps] = useState(() => {
     const now = Date.now();
     return {
       secondsAgo: new Date(now - 30 * 1000).toISOString(),
@@ -51,7 +41,8 @@ function useTimestamps() {
       hoursAgo: new Date(now - 3 * 60 * 60 * 1000).toISOString(),
       daysAgo: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
     };
-  }, [mounted]);
+  });
+  return isClient ? timestamps : null;
 }
 
 export default function RelativeTimePage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -28,11 +28,15 @@ const nav = [
 
 export function Sidebar({ title: _title, chainEnv }: { title: string; chainEnv: string }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  // The mobile menu remembers the path it was opened on. Navigating away
+  // clears it during render (React's "adjust state when a prop changes"
+  // pattern), so the menu stays closed even if the user comes back.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  if (openOn !== null && openOn !== pathname) {
+    setOpenOn(null);
+  }
+  const open = openOn === pathname;
+  const setOpen = (value: boolean) => { setOpenOn(value ? pathname : null); };
 
   return (
     <>

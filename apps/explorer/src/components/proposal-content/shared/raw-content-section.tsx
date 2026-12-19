@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import JsonView from "@uiw/react-json-view";
 import { darkTheme } from "@uiw/react-json-view/dark";
 import { lightTheme } from "@uiw/react-json-view/light";
@@ -12,18 +12,16 @@ import {
   CardTitle,
 } from "@cosmos-explorer/ui/card";
 import { CopyButton } from "@cosmos-explorer/ui/copy-button";
+import { useIsClient } from "@cosmos-explorer/ui/hooks/use-is-client";
 import { cn } from "@cosmos-explorer/ui/lib/utils";
 import type { ContentMessage } from "./message-helpers";
 import { MessagesView } from "./messages";
 
 export function RawContentSection({ content }: { content: unknown }) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  // The theme is only known in the browser; dark until hydration finishes.
+  const mounted = useIsClient();
   const [showRaw, setShowRaw] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const messages = useMemo(() => {
     if (!Array.isArray(content)) return [];

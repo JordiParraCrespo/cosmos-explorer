@@ -1,8 +1,9 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { PieChart, Pie, type PieLabelRenderProps } from "recharts";
 import { cn } from "../../lib/utils";
+import { useIsClient } from "../../hooks/use-is-client";
 
 export interface DonutChartSegment {
   label: string;
@@ -54,10 +55,8 @@ export function DonutChart({
   className,
   children,
 }: DonutChartProps) {
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  // Recharts measures in the browser, so the chart renders after hydration.
+  const mounted = useIsClient();
 
   const total = segments.reduce((sum, s) => sum + s.value, 0);
   const hasData = total > 0;

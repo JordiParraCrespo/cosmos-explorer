@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useNow } from "@cosmos-explorer/ui/hooks/use-now";
 
-function computeRelativeTime(timestamp: string): string {
+function computeRelativeTime(timestamp: string, now: number): string {
   const date = new Date(timestamp);
   if (Number.isNaN(date.getTime())) return timestamp;
 
-  const diff = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+  const diff = Math.max(0, Math.floor((now - date.getTime()) / 1000));
 
   if (diff < 60) return `${diff}s ago`;
   if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
@@ -15,15 +15,7 @@ function computeRelativeTime(timestamp: string): string {
 }
 
 export function RelativeTime({ timestamp }: { timestamp: string }) {
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    setText(computeRelativeTime(timestamp));
-    const interval = setInterval(() => {
-      setText(computeRelativeTime(timestamp));
-    }, 1000);
-    return () => { clearInterval(interval); };
-  }, [timestamp]);
-
-  return <>{text}</>;
+  // Empty until hydration finishes, then ticks every second.
+  const now = useNow();
+  return <>{now == null ? "" : computeRelativeTime(timestamp, now)}</>;
 }
