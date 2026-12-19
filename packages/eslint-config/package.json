@@ -9,9 +9,9 @@
     "./next": "./next.js"
   },
   "dependencies": {
-    "@next/eslint-plugin-next": "^16.4.2",
-    "@typescript-eslint/eslint-plugin": "^8.72.0",
-    "@typescript-eslint/parser": "^8.72.0",
+    "@next/eslint-plugin-next": "^16.5.3",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0"
   },

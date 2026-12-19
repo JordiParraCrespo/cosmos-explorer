@@ -10,7 +10,7 @@ export function NetworkLogo({ className }: { className?: string }) {
         width={1388}
         height={297}
         className={`hidden dark:block ${className ?? ""}`}
-        priority
+        preload
       />
       {/* Light mode: black logo on light background */}
       <Image
@@ -19,7 +19,7 @@ export function NetworkLogo({ className }: { className?: string }) {
         width={1388}
         height={297}
         className={`block dark:hidden ${className ?? ""}`}
-        priority
+        preload
       />
     </>
   );
