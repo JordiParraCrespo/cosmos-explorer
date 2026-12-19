@@ -78,12 +78,14 @@ export function TransactionVolumeChart({ data }: TransactionVolumeChartProps) {
               cursor={false}
               content={
                 <ChartTooltipContent
-                  labelFormatter={(value: string) =>
-                    new Date(value).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })
+                  labelFormatter={(value) =>
+                    typeof value === "string" || typeof value === "number"
+                      ? new Date(value).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })
+                      : value
                   }
                   indicator="dot"
                 />
