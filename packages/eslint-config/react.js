@@ -17,6 +17,12 @@ export const react = [
     },
     rules: {
       ...hooksPlugin.configs.recommended.rules,
+      // React Compiler rules new in eslint-plugin-react-hooks 7. Existing code
+      // (mount flags, ticking clocks, useFetch's loading reset) trips them, and
+      // fixing it changes hook timing, so they warn until it is migrated.
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/refs': 'warn',
+      'react-hooks/purity': 'warn',
     },
   },
 ];

@@ -21,7 +21,7 @@
     "typecheck:packages": "npx turbo run typecheck --filter=\"./packages/**/*\" && echo '🔎 Check types packages completed'"
   },
   "devDependencies": {
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "turbo": "^2.11.17"
   },
   "dependencies": {

@@ -23,7 +23,6 @@
         "name": "next"
       }
     ],
-    "baseUrl": ".",
     "paths": {
       "@cosmos-explorer/callisto": [
         "../../packages/adapters/callisto/src/index.ts"
